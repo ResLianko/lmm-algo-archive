@@ -1,0 +1,74 @@
+这道题要求计算
+    一个（非负整）序列中某个元素与所有元素异或后的值的和的最大值
+
+题面（部分）
+
+Boneca Ambalabu gives you a sequence of
+n integers a1,a2,…,an.
+
+Output the maximum value of 
+(ak⊕a1)+(ak⊕a2)+…+(ak⊕an)
+among all 1≤k≤n. 
+Note that ⊕ denotes the bitwise XOR operation.
+
+
+
+题解
+
+Hint 1
+Consider each bit independently.【经典技巧，对每一位考虑】
+
+Hint 2
+Suppose we fix k. 
+How can we compute the desired sum quickly? 
+Note that this may require preprocessing.【预处理】
+
+Solution
+Here, it suffices to consider each bit independently, 
+because addition is both commutative and associative. （加法可交换、可结合）
+
+
+【】
+还记得么
+
+    { 0~31（位）能覆盖int，这是bitmask方面的一个重要引理 }
+
+【】
+
+For 0≤i<30, 
+let cnti denote the number of elements of a which have the i-th bit set 
+【令 {cnt}_i 表示数组a中第i位为1的元素】
+(where bits are indexed from the least significant bit being the 0-th bit);
+
+note that these can be found in O(30n) time 
+(more generally, we need O(log max ai) operations per element).
+
+【注意，这里的set指的是某个二进制位 “ 置为 1 / 打开 ” 】
+
+Now, suppose we choose a particular k. 
+Then we can find the sum (ak⊕a1)+(ak⊕a2)⋯+(ak⊕an) as follows: 
+
+for a given bit position i, 
+
+    【the number of elements aj】 such that ak⊕aj has the i-th bit set 
+    will be cnti
+    if the i-th bit of ak is not set, 
+    
+        【注意，它也要异或自身】
+
+    and n−cnti if the i-th bit of ak is set. 
+    
+    So we can simply add cnti⋅(2^i)to our sum 
+    if the i-th bit of akis not set, 
+    and add (n−cnti)⋅2ito our sum 
+    if the i-th bit of ak is set.
+
+This allows us to compute (ak⊕a1)+(ak⊕a2)⋯+(ak⊕an)
+ for any k
+ in O(30)
+ time, so we can now compute this sum for all k
+ in O(30n)
+ time and output the maximum.
+
+注记
+由于按位异或操作是逐位进行的，我们可以独立考虑每一位的贡献

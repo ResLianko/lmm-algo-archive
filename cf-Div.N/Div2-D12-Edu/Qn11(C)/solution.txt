@@ -1,0 +1,175 @@
+事实上这个题很好
+
+
+
+原题如下
+
+
+
+C. Sports Betting
+time limit per test2 seconds
+memory limit per test256 megabytes
+
+The boarding process for various flights can occur in different ways: 
+either by bus or through a telescopic jet bridge. 
+Every day, exactly one flight is made from St. Petersburg to Minsk,
+and Vadim decided to demonstrate to the students that he always knows in advance how the boarding will take place.
+
+Vadim made a bet with n students, and with the i-th student, he made a bet on day ai. 
+Vadim wins the bet if he correctly predicts the boarding process on both day ai+1 and day ai+2.
+
+Although Vadim does not know in advance how the boarding will occur, 
+he really wants to win the bet at least with one student and convince him of his predictive abilities.
+Check if there exists a strategy for Vadim that allows him to guarantee success.
+
+Input
+Each test contains multiple test cases. The first line contains the number of test cases t (1≤t≤104). 
+The description of the test cases follows.
+
+The first line of each test case contains a single integer n (1≤n≤10^5) — the number of students Vadim made bets with.
+
+The second line of each test case contains n integers a1,…,an (1≤ai≤10^9) — the days on which Vadim made bets with the students.
+
+It is guaranteed that the sum of n over all test cases does not exceed 10^5.
+
+Output
+For each test case, output "Yes" (without quotes) if Vadim can guarantee convincing at least one student, 
+and "No" otherwise.
+
+You can output the answer in any case (upper or lower). 
+For example, the strings "yEs", "yes", "Yes", and "YES" will be recognized as positive responses.
+
+Example
+InputCopy
+5
+4
+1 1 1 1
+3
+2 2 2
+5
+2 4 3 2 4
+8
+6 3 1 1 5 1 2 6
+1
+1000000000
+OutputCopy
+Yes
+No
+Yes
+No
+No
+
+Note
+In the first test case, 
+Vadim needs to make at least one correct prediction about the boarding process on the second and third days. 
+There are a total of 4 possible boarding scenarios for these days, 
+so Vadim can give all 4 students different predictions and guarantee that at least one of them will be correct.
+
+In the second test case, Vadim only made bets with three students and cannot guarantee that he will provide at least one of them with a correct prediction.
+
+Note that Vadim makes bets on day x before he knows a boarding process on day x.
+
+
+
+题解如下
+
+
+
+Let's sort the array a in non-decreasing order: a1≤a2≤…≤an. 
+Suppose Vadim argues with the students in turn. 
+We can formalize the problem as follows: 
+since there are only two possible seating arrangements each day, 
+we can encode them with the digits 0 and 1. 
+Each of Vadim's predictions can be represented by a pair of numbers (ci,di)
+—the seating arrangement for days ai+1 and ai+2, respectively.
+
+Vadim will be able to win in the following cases:
+
+If there exists a quadruple（四倍） of students ai=ai+1=ai+2=ai+3, 
+meaning those students he will argue with on the same day. 
+In this case, he can provide all possible 4 predictions for days ai+1 and ai+2
+and will guarantee at least one correct prediction.
+
+If there exists a pair of indices i<j such that 
+
+    ai=ai+1<aj=aj+1
+
+and for each 
+
+    x∈{ai+1,ai+2,…,aj−1}
+
+there exists 
+
+    ak
+
+such that 
+
+    ak=x
+
+
+
+Suppose on day x and day y (x<y) Vadim argues with at least two students, 
+and on days x+1,…,y−1 with at least one student.
+On day x, Vadim makes predictions (0,1) and (1,1).
+
+On each of the days x+1,…,y−1, Vadim makes predictions (0,1).
+
+On day y, Vadim makes predictions (0,0) and (0,1).
+
+To prove the correctness of Vadim's strategy, 
+consider the string sx+1…sy+1sy+2—the seating arrangements from day x to day y. 
+If sx+1≠0 or sy+1≠1, then Vadim can definitively convince at least one student on day x or day y. 
+Otherwise, if sx+1=0 and sy+1=1, then there exists a day z (x≤z<y) such that sz+1=0 and sz+2=1, 
+which means Vadim can convince a student on day z.
+
+
+
+/*
+
+这里，我作一个简明解释
+对于
+21112型分布
+构造如下的矩形块堆叠图
+
+0 1
+1 1
+  0 1
+    0 1
+      0 1
+        0 0
+        0 1
+
+不难发现，若第二列为1，则前两列必有正解
+反之，若第二列为0，则
+    要么第三列为1，有正解（第三行为正解）
+    要么第三列为0，此时第四行的第一个值是对的
+
+这样的【推导】通过这样的【链条】【传递】，直到最后，我们看到，至少存在一个正解
+这个理论的建立，
+一方面归功于情形的简单，即状态要么是0，要么是1，这样的容斥关系
+另一方面必须想到这种传递行为并正确建立图景，否则将无法分析出所有的情形
+
+至此，我们指出
+除去出现 “4” 这种情况（2^2种情形得以被穷举）
+出现2111...1112结构也能有必胜策略
+其中，2 表示 >= 2 ，1 表示 >= 2
+
+*/
+
+
+
+//下面是其他情形下都没有必胜策略的证明
+
+It can be shown that in all other cases, Vadim loses. 
+To demonstrate this, 
+we need to fix an arbitrary strategy of Vadim's 
+and try to find a counterexample（反例） to his strategy. 
+
+The general plan for the proof is as follows:
+
+If (ai)+2≤ai, then the segments of students [1,i] and [i+1,n] can be considered independently. 
+Let's consider a block of students with whom Vadim argues without breaks.
+If a1<a2 or an−1<an, then the first or, respectively, 
+the last student can be easily discarded without affecting the other students.
+Otherwise, we have a1=a2≤…≤an−1=an, 
+which is the only case where Vadim has no winning strategy according to the previous point, when n≤3.

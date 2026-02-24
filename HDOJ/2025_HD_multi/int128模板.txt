@@ -1,0 +1,37 @@
+#include <bits/stdc++.h>
+
+#define __int128 __int128_t
+
+__int128 read() {
+    std::string s;
+    if (!(std::cin >> s)) {
+        return 0;
+    }
+    __int128 x = 0;
+    for (char c : s) {
+        x = x * 10 + (c - '0');
+    }
+    return x;
+}
+
+string print(__int128 x) {
+    if (x == 0) {
+        return "0";
+    }
+    std::string s;
+    while (x > 0) {
+        s += char('0' + x % 10);
+        x /= 10;
+    }
+    std::reverse(s.begin(), s.end());
+    return s;
+}
+
+
+
+int main() {
+    __int128 n = read();
+    __int128 m = read();
+    __int128 sum = n + m;
+    std::cout << print(sum) << '\n';
+}

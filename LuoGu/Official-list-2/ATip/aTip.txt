@@ -1,0 +1,31 @@
+这里介绍一个快速新建文件夹Qn1, Qn2, Qn3, ...并在每个文件夹中新建空的c.cpp的方法
+
+cmd
+
+C:\Users\LiankoRes>cd desktop\ACM\LuoGu\Official-list-2
+
+C:\Users\LiankoRes\Desktop\ACM\LuoGu\Official-list-2>for /L %i in (1, 1, 10) do (
+More? mkdir Qn%i                                             （含）起 步 止（含）
+More? type nul > Qn%i\c.cpp
+More? )
+
+（1~10）
+
+
+
+可参考：
+
+
+转义示例：
+
+for /L %i in (301, 1, 500) do (
+mkdir Qn%i^(^)
+type nul > Qn%i^(^)\main.cpp
+)
+
+
+删除示例（慎用）：
+
+for /L %i in (301, 1, 500) do (
+    rmdir /s /q "Qn%i("
+)

@@ -1,0 +1,5 @@
+AtCoder Beginner Contest 427
+
+听说A~F都是各种搜索，特此训之
+
+G暂时不作处理

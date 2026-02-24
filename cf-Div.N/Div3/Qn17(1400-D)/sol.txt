@@ -1,0 +1,95 @@
+2093D - Skibidi Table
+
+/* Hint: How does the answer change when n is decreased? */
+
+Note that there are 4 possible positions of the cell and the values within it:
+
+x,y≤2^(n−1) ⇔ d≤2^(2n−2) 【其实就是2^2n / 4】
+
+x,y>2^(n−1) ⇔ 2^(2n−2)<d≤2⋅2^(2n−2)
+
+x>2^(n−1),y≤2^(n−1) ⇔ 2⋅2^(2n−2)<d≤3⋅2^(2n−2)
+
+x≤2^(n−1),y>2^(n−1) ⇔ 3⋅2^(2n−2)<d≤4⋅2^(2n−2)
+
+Since all square tables of size 2^ n−1 × 2 ^ n−1 are filled recursively（递归地）, 
+it is possible to find the corresponding value for the coordinate or the corresponding coordinate for the value 
+depending on the query（查询）, add the required value to the answer, 
+subtract the necessary value from the query, 
+and transition from n to n−1. This process can continue to reduce n to one to handle the table manually, 
+or to zero to immediately add to the answer x=1,y=1,d=1.
+
+这个过程可以继续进行，直到将 n 逐步减少到1，以便手动处理表格，或者减少到0，从而直接将(x=1,y=1,d=1)加到答案中
+
+This can be implemented 
+either with a recursive function（递归函数）, 
+or by subtracting the necessary powers of two（减去2的幂次）, 
+or by integer division of the coordinates by 2 and the value by 4（除法）, 
+or by analyzing the bits in the binary representation of x−1,y−1, and d−1（二进制表示）, 
+or through a kind of binary search（二分查找）. 
+Each of these solutions answers one query in O(n).
+
+#include <bits/stdc++.h>
+ 
+using namespace std;
+
+int main() {
+    int t;
+    cin >> t;
+    
+    while (t--) {
+        int n, q;
+        cin >> n >> q;
+        
+        while (q--) {
+            string type;
+            cin >> type;
+            
+            if (type == "->") {
+                int x, y;
+                cin >> x >> y;
+                x--, y--;
+                
+                long long num = 0;
+                for (int i = n - 1; i >= 0; --i) {
+                    int cur = 1 << i;                      //（cur：右起第i + 1位开，其余关）
+                    if (!(x & cur) && !(y & cur))
+                        num ^= 0ll << (2 * i);
+                    if ((x & cur) && (y & cur))
+                        num ^= 1ll << (2 * i);
+                    if ((x & cur) && !(y & cur))
+                        num ^= 2ll << (2 * i);
+                    if (!(x & cur) && (y & cur))
+                        num ^= 3ll << (2 * i);
+                }
+                cout << num + 1 << '\n';
+            }
+            else {
+                long long num;
+                cin >> num;
+                num--;
+                
+                int x = 0, y = 0;
+                for (int i = n - 1; i >= 0; --i) {
+                    long long cur = 3ll << (2 * i);
+                    if ((num & cur) >> (2 * i) == 0)
+                        x ^= 0 << i, y ^= 0 << i;
+                    if ((num & cur) >> (2 * i) == 1)
+                        x ^= 1 << i, y ^= 1 << i;
+                    if ((num & cur) >> (2 * i) == 2)
+                        x ^= 1 << i, y ^= 0 << i;
+                    if ((num & cur) >> (2 * i) == 3)
+                        x ^= 0 << i, y ^= 1 << i;
+                }
+                cout << x + 1 << ' ' << y + 1 << '\n';
+            }
+        }
+    }
+    
+    return 0;
+}
+
+•   1 << 0   的结果是   1  （二进制   0001  ）
+•   1 << 1   的结果是   2  （二进制   0010  ）
+•   1 << 2   的结果是   4  （二进制   0100  ）
+•   1 << 3   的结果是   8  （二进制   1000  ）

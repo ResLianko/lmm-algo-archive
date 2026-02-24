@@ -1,0 +1,48 @@
+Use some data structure that allows you to answer queries of the form: 
+"does the string t appear in the array s1,…,sn?" 
+For example, in C++ you can use a map<string, bool>, 
+while in Python you can use a dictionary dict.
+
+Afterwards, 
+for each string s, 
+brute force all strings x and y such that s=x+y. 
+There are at most 7 such strings, 
+because s has length at most 8. 
+Then check if both x and y appear in the array using your data structure.
+
+The time complexity is O(ℓnlogn) per test case, 
+where ℓ is the maximum length of an input string.
+
+#include <bits/stdc++.h>
+ 
+using namespace std;
+ 
+const int MAX = 200007;
+const int MOD = 1000000007;
+ 
+void solve() {
+	int n;
+	cin >> n;
+	string s[n];
+	map<string, bool> mp;
+	for (int i = 0; i < n; i++) {
+		cin >> s[i];
+		mp[s[i]] = true;
+	}
+	for (int i = 0; i < n; i++) {
+		bool ok = false;
+		for (int j = 1; j < s[i].length(); j++) {
+			string pref = s[i].substr(0, j), suff = s[i].substr(j, s[i].length() - j);
+			if (mp[pref] && mp[suff]) {ok = true;}	
+		}
+		cout << ok;
+	}
+	cout << '\n';
+}
+ 
+int main() {
+	ios::sync_with_stdio(false);
+	cin.tie(nullptr);
+	int tt; cin >> tt; for (int i = 1; i <= tt; i++) {solve();}
+	// solve();
+}

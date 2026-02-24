@@ -1,0 +1,133 @@
+#include <bits/stdc++.h>
+ 
+#define debug(x) { std::cout << #x << " === " << x << "\n"; }
+ 
+using ll = long long;
+ 
+//多次排序？。。。
+
+int beginIdx = 0;
+ 
+bool myCmp(std::vector<int>& a, std::vector<int>& b) {
+    int l = std::min(a.size(), b.size());
+    for (int i = beginIdx; i < l; i++) {
+        if (a[i] < b[i]) {
+            return (true);
+        } else if (a[i] > b[i]) {
+            return (false);
+        }
+    }
+ 
+    return (a.size() < b.size());
+}
+ 
+void solve() {
+    int n;
+    std::cin >> n;
+ 
+    std::vector<std::vector<int>> arrs;
+ 
+    int mxLen = -1;
+ 
+    for (int i = 0; i < n; i++) {
+        int k;
+        std::cin >> k;
+ 
+        mxLen = std::max(mxLen, k);
+ 
+        std::vector<int> a(k);
+        for (int j = 0; j < k; j++) {
+            std::cin >> a[j];
+        }
+ 
+        arrs.push_back(a);
+    }
+ 
+    std::sort(arrs.begin(), arrs.end(), myCmp);//升
+
+    
+
+
+
+
+
+
+ 
+    //sol1(?)
+ 
+    /* WA
+ 
+    std::vector<int> id(mxLen + 1, -1);
+ 
+    for (int i = 0; i < n; i++) {
+        int len = arrs[i].size();
+ 
+        for (int j = 1; j <= len; j++) {
+            if (id[j] == -1) {
+                id[j] = i;
+            }
+        }
+    }
+ 
+    for (int i = 1; i <= mxLen; i++) {
+        std::cout << arrs[id[i]][i - 1] << ' ';
+    }
+ 
+    std::cout << '\n';
+ 
+    */
+ 
+    //sol2
+
+    //cl := curlen
+ 
+    int cl = 0;
+ 
+    for (int c : arrs[0]) {
+        std::cout << c << ' ';
+    }
+
+    arrs.erase(arrs.begin());
+    
+    int p = arrs[0].size();
+ 
+    cl = p;
+
+    for (int i = 0; i < arrs.size(); i++) {
+        if (arrs[i] <= cl) {
+            arrs[i] = 
+        }
+    }
+
+    beginIdx = cl - 1;
+ 
+    while (cl != mxLen) {
+        std::sort(arrs.begin(), arrs.end(), myCmp);
+        for (int c : arrs[0]) {
+            std::cout << c << ' ';
+        }
+        arrs.erase(arrs.begin());
+        cl += arrs[0].size();
+        beginIdx = cl - 1;
+    }
+ 
+    
+ 
+ 
+}
+ 
+ 
+ 
+int main() {
+    std::ios::sync_with_stdio(false);
+    std::cin.tie(nullptr);
+ 
+    int t = 1;
+    std::cin >> t;
+ 
+    while (t--) {
+        solve();
+    }
+    
+    return 0;
+}

@@ -1,0 +1,486 @@
+这是浙江工业大学2025级2029届精弘迎新赛（非集训队）正赛
+我作为准大二 unrated 参赛，rk9
+
+下面是前 8 题的题解
+
+【】A.
+从略
+
+#include <bits/stdc++.h>
+
+#define debug(x) { std::cout << #x << " === " << x << "\n"; }
+
+using ll = long long;
+
+
+
+void solve() {
+    std::cout << "I Love JingHong";
+}
+
+
+
+int main() {
+    std::ios::sync_with_stdio(false);
+    std::cin.tie(nullptr);
+
+    int t = 1;
+    //std::cin >> t;
+
+    while (t--) {
+        solve();
+    }
+    
+    return 0;
+}
+
+【】B.
+要求 Sig(i = 1~n)Sig(j = 1~n)i*j
+直接，O(n^2)求会超时
+注意到
+  1*1 + 1*2 + 1*3
++ 2*1 + 2*2 + 2*3
++ 3*1 + 3*2 + 3*3 ---O(n)---超时
+= 1*S + 2*S + 3*S
+= S*S ---O(1)
+如此就能将复杂度优化到 O(1)
+注意取模即可
+
+#include <bits/stdc++.h>
+
+#define debug(x) { std::cout << #x << " === " << x << "\n"; }
+
+using ll = long long;
+
+const int m = 998244353;
+
+void solve() {
+    ll n;
+    std::cin >> n;
+
+    ll p = (n + 1) * n / 2 % m;
+
+    ll ans = p * p % m;
+
+
+    std::cout << ans << '\n';
+}
+
+
+
+int main() {
+    std::ios::sync_with_stdio(false);
+    std::cin.tie(nullptr);
+
+    int t = 1;
+    std::cin >> t;
+
+    while (t--) {
+        solve();
+    }
+    
+    return 0;
+}
+
+【】C.
+从略
+
+#include <bits/stdc++.h>
+
+#define debug(x) { std::cout << #x << " === " << x << "\n"; }
+
+using ll = long long;
+
+
+
+void solve() {
+    int n;
+    std::cin >> n;
+
+    std::vector<std::string> s(n + 1);
+
+    for (int i = 1; i <= n; i++) {
+        std::cin >> s[i];
+    }
+
+    for (int i = 1; i <= n; i++) {
+        if (i == 1) {
+            std::cout << s[i] << '\n';
+        } else if (i == 2) {
+            std::cout << s[1] << s[2] << '\n';
+        } else {
+            std::cout << s[i - 2] << s[i - 1] << s[i] << '\n';
+        }
+    }
+}
+
+
+
+int main() {
+    std::ios::sync_with_stdio(false);
+    std::cin.tie(nullptr);
+
+    int t = 1;
+    std::cin >> t;
+
+    while (t--) {
+        solve();
+    }
+    
+    return 0;
+}
+
+【】D.
+本题使用优先队列维护状态
+
+#include <bits/stdc++.h>
+
+#define debug(x) { std::cout << #x << " === " << x << "\n"; }
+
+using ll = long long;
+
+const int mod = 998244353;
+
+void solve() {
+    ll n, m;
+    std::cin >> n >> m;
+
+    std::vector<ll> a(n + 1);
+
+    std::priority_queue<ll, std::vector<ll>, std::greater<ll>> pq;
+
+    for (ll i = 0; i < m; i++) {
+        pq.push(0);
+    }
+
+    ll ans = 0;
+
+    for (ll i = 1; i <= n; i++) {
+        std::cin >> a[i];
+
+        ll fst = pq.top();
+        pq.pop();
+
+        ll cur = fst + a[i];
+        ans += ((fst + a[i]) % mod);
+        ans %= mod;
+
+        pq.push(cur);
+    }
+
+    std::cout << ans << '\n';
+}
+
+
+
+int main() {
+    std::ios::sync_with_stdio(false);
+    std::cin.tie(nullptr);
+
+    int t = 1;
+    std::cin >> t;
+
+    while (t--) {
+        solve();
+    }
+    
+    return 0;
+}
+
+【】E.
+非常经典
+本题给出若干一维坐标点位xi，求
+Sig(i = 1 ~ n-1)Sig(j = i+1 ~ n)|xi - xj|
+若枚举所有区间，必定超时
+
+我们将最大区间划分为 n-1 个小区间
+对于第 i 个小区间，其左有 i 个点，右有 n-i 个点
+因此其被 i*(n-i) 个区间所共有，这就是我们累加其长度时的权重系数
+
+#include <bits/stdc++.h>
+
+#define debug(x) { std::cout << #x << " === " << x << "\n"; }
+
+using ll = long long;
+
+const int m = 998244353;
+
+void solve() {
+    ll n;
+    std::cin >> n;
+
+    std::vector<ll> x(n + 1), dt(n + 1);
+    for (ll i = 1; i <= n; i++) {
+        std::cin >> x[i];
+    }
+
+    std::sort(++x.begin(), x.end());
+
+    for (ll i = 1; i < n; i++) {
+        dt[i] = x[i + 1] - x[i];
+    }
+
+    ll ans = 0;
+
+    for (ll i = 1; i <= n - 1; i++) {
+        ans += i * (n - i) % m * (dt[i]) % m;
+        ans %= m;
+    }
+
+    std::cout << ans << '\n';
+}
+
+
+
+int main() {
+    std::ios::sync_with_stdio(false);
+    std::cin.tie(nullptr);
+
+    int t = 1;
+    std::cin >> t;
+
+    while (t--) {
+        solve();
+    }
+    
+    return 0;
+}
+
+【】F.
+思维题
+如果能注意到问题相当于统计众数的出现频次，就容易了
+
+#include <bits/stdc++.h>
+
+#define debug(x) { std::cout << #x << " === " << x << "\n"; }
+
+using ll = long long;
+
+
+
+void solve() {
+    int n;
+    std::cin >> n;
+
+    std::vector<int> a(n + 1);
+
+    int mx = -1;
+    int cur = 1;
+
+    for (int i = 1; i <= n; i++) {
+        std::cin >> a[i];
+    }
+
+    if (n == 1) {
+        std::cout << "1\n";
+        return;
+    }
+
+    std::sort(a.begin(), a.end());
+
+    for (int i = 2; i <= n; i++) {
+        if (a[i] == a[i - 1]) {
+            cur++;
+            if (i == n) {
+                mx = std::max(mx, cur);
+            }
+        } else {
+            mx = std::max(mx, cur);
+            cur = 1;
+        }
+    }
+
+    std::cout << mx << '\n';
+}
+
+
+
+int main() {
+    std::ios::sync_with_stdio(false);
+    std::cin.tie(nullptr);
+
+    int t = 1;
+    std::cin >> t;
+
+    while (t--) {
+        solve();
+    }
+    
+    return 0;
+}
+
+【】G.
+题意如下：
+给定数组，
+你需要将数组分割为多个子数组（或不分割），
+在保证所有子数组“连续位与”之和最小的前提下，
+求出最多可以分割的子数组个数
+
+首先，注意到，两个不为零的正整数（不过，正整数当然不为零）位置相邻
+切割它们，情况一定会变差
+
+因为，若相等，切割后 2a > a
+      若不等，切割后 mn + mx > mn >= &
+
+从而，我们定义：
+ 0 为 数0
+ 等价0 为 区间异或为0的小区间
+
+若题给大区间的位与不为0，证明原区间不含0或等价0
+此时，答案就为1
+
+反之，从前往后greedy，统计所有0和等价0即可（尽可能多得到0）
+
+这基于含0（包括等价0）的区间位与和为0，必定最小
+
+#include <bits/stdc++.h>
+
+#define debug(x) { std::cout << #x << " === " << x << "\n"; }
+
+using ll = long long;
+
+
+
+void solve() {
+    ll n;
+    std::cin >> n;
+  
+    ll glb = 1;
+    std::vector<ll> a(n);
+    for (ll i = 0; i < n; i++) {
+        std::cin >> a[i];
+        glb = glb & a[i];
+    }
+
+    if (n == 1) {
+        std::cout << 1 << '\n';
+        return;
+    }
+
+    if (glb != 0) {
+        std::cout << 1 << '\n';
+    } else {
+        ll cnt = 0;
+        ll cur = a[0];
+
+        for (ll i = 0; i < n; i++) {
+            cur = cur & a[i];
+            if (cur == 0) {
+                cnt++;
+                if (i < n - 1) {
+                    cur = a[i + 1];
+                } else {
+                    break;
+                }
+            } else {
+                continue;
+            }
+        }
+
+        std::cout << cnt << '\n';
+
+
+
+
+
+
+
+    }
+    
+}
+
+
+
+int main() {
+    std::ios::sync_with_stdio(false);
+    std::cin.tie(nullptr);
+
+    int t = 1;
+    std::cin >> t;
+
+    while (t--) {
+        solve();
+    }
+    
+    return 0;
+}
+
+【】H.
+n*m 的黑白块网格，白1，黑-1
+现从11到nm，每步只能向右或向下一格
+问是否存在路径，使得途经（含起点终点）黑白块数量相等
+
+首先，若路径长 n+m-1 为奇数，必不可能
+
+然后，注意到介值性，并在二维网格上 dp ，即得路径权重和的上下界
+判定 0 可否取得即可
+
+#include <bits/stdc++.h>
+
+#define debug(x) { std::cout << #x << " === " << x << "\n"; }
+
+using ll = long long;
+
+int a[105][105], mn[105][105], mx[105][105];
+
+void solve() {
+    int n, m;
+    std::cin >> n >> m;
+
+    for (int i = 1; i <= n; i++) {
+        for (int j = 1; j <= m; j++) {
+            std::cin >> a[i][j];
+        }
+    }
+
+    int len = n + m - 1;
+
+    if (len % 2 != 0) {
+        std::cout << "NO\n";
+        return;
+    }
+
+    mn[1][1] = a[1][1];
+    mx[1][1] = a[1][1];
+
+    for (int i = 1; i <= n; i++) {
+        for (int j = 1; j <= m; j++) {
+            if (i == 1 && j == 1) {
+                continue;
+            }
+
+            if (i == 1) {
+                mn[i][j] = mn[i][j - 1] + a[i][j];
+                mx[i][j] = mx[i][j - 1] + a[i][j];
+            } else if (j == 1) {
+                mn[i][j] = mn[i - 1][j] + a[i][j];
+                mx[i][j] = mx[i - 1][j] + a[i][j];
+            } else {
+                mn[i][j] = std::min(mn[i][j - 1], mn[i - 1][j]) + a[i][j];
+                mx[i][j] = std::max(mx[i][j - 1], mx[i - 1][j]) + a[i][j];
+            }
+        }
+    }
+
+    if (mn[n][m] <= 0 && 0 <= mx[n][m]) {
+        std::cout << "YES\n";
+    } else {
+        std::cout << "NO\n";
+    }
+}
+
+
+
+int main() {
+    std::ios::sync_with_stdio(false);
+    std::cin.tie(nullptr);
+
+    int t = 1;
+    std::cin >> t;
+
+    while (t--) {
+        solve();
+    }
+    
+    return 0;
+}

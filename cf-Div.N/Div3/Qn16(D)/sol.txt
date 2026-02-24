@@ -1,0 +1,50 @@
+题解
+
+There is a greedy strategy. Every time you see some flower in a, 
+if its beauty is not less than the beauty of next flower you must pick from b, 
+you will pick it. 
+The answer is 0 if we run the greedy without inserting a new flower in a and still collecting all m needed flowers.
+
+
+
+Now, consider what inserting a new flower of beauty k in a will do. 
+
+    【【【It will allow you to "skip" some flower listed in b】】】
+
+as you can place it anywhere in a and just pick it up when necessary. 
+Therefore, 
+    instead of inserting a new element, 
+    we can reconsider the problem as deleting some element listed in b
+
+So, one slow solution would be to try deleting b1, then running the greedy on a, and repeat for b2, b3,...,bm. 
+Then, we can keep the minimum bi such that the greedy was successful when deleting that flower.
+
+The solution is too slow. 
+
+Instead, we can compute for every index 1≤i≤m the minimum index j such that if we run the greedy on the prefix a1,a2,...,aj, 
+we will have collected flowers b1,b2,...,bi. 
+Let this value for index i of b be pi. 
+Do the same for each suffix of a. 
+Specifically, let si be the maximum index j such that if we run the greedy on the suffix aj,aj+1,...,an 
+we would have collected the flowers bi,bi+1,...,bm. 
+
+/*
+前缀数组
+p_i：
+对于每个 i （ 1 <= i <= m ），计算最小的索引 j ，
+使得在 a 的前缀 a_1, a_2, ..., a_j 中，
+可以收集到 b 的前缀 b_1, b_2, ..., b_i
+
+后缀数组
+s_i：
+对于每个 i （ 1 <= i <= m ），计算最大的索引 j ，使得在 a 的后缀中，
+可以收集到 b 的后缀 bi,bi+1,...,bm
+*/
+
+These values can be calculated with two pointers（双指针）.
+
+Now, we can delete bj if p【j−1】<s【j+1】 (to delete b1, it must be that s2>0 and to delete bm that pm−1≤n). 
+We keep the minimum among all deletable values in b. 
+If there does not exist such a value the answer is −1.
+
+注：这里的双指针不是真正意义上的指针，而是与指针有相似性的起指代、引用作用的索引变量
